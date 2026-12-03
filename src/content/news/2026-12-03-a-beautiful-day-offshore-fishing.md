@@ -21,6 +21,10 @@ Later, openings in the cloud cover sent sunbeams down across the sea. Together, 
 
 ![Sunbeams breaking through dramatic clouds and reflecting on the offshore water](https://media.wwds.co/u/pressly-pr-ssb-20261203-001-898be164450640bd589580f675452ac1466583002d841d9f26f42227e7ba68a6.webp)
 
+A sailfish on the line breaks the surface offshore, sending the crew into excited cheers. As it flashes its tall dorsal fin, the angler works to reel it closer while others watch, react, and offer directions from the boat. The footage ends with the fish still in the water and the outcome unclear.
+
+[Pressly video](https://www.youtube.com/watch?v=ayKPPRIqB0k)
+
 ## About Smart Sail Boat
 
 A journal of sailing, vessel projects, cleanup and refits, onboard technology, and lessons learned on the water.
