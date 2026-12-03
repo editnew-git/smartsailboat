@@ -1,5 +1,5 @@
 ---
-import { site, absoluteUrl, availableImage } from '../lib/site.mjs';
+import { site, sectionText, absoluteUrl, availableImage } from '../lib/site.mjs';
 import '../styles/site.css';
 interface Props { title?: string; description?: string; image?: string; article?: boolean; date?: string; noindex?: boolean; }
 const { title, description = site.description, image, article = false, date, noindex = false } = Astro.props;
@@ -16,7 +16,7 @@ const socialImage = availableImage(image) || availableImage(site.logoPath);
     <meta name="theme-color" content={site.colors.paper} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" type="application/rss+xml" title={`${site.siteName} stories`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.siteName} RSS`} href="/rss.xml" />
     {site.logoPath && <link rel="icon" href={site.logoPath} />}
     <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content={site.siteName} />
@@ -38,7 +38,7 @@ const socialImage = availableImage(image) || availableImage(site.logoPath);
         </a>
         <nav aria-label="Main navigation">
           <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a>
-          <a href={site.routePrefix} aria-current={Astro.url.pathname.startsWith(site.routePrefix) ? 'page' : undefined}>Stories</a>
+          <a href={site.routePrefix} aria-current={Astro.url.pathname.startsWith(site.routePrefix) ? 'page' : undefined}>{site.sectionLabel}</a>
           <a class="feed-link" href="/rss.xml">RSS <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
@@ -47,7 +47,7 @@ const socialImage = availableImage(image) || availableImage(site.logoPath);
     <footer class="site-footer shell">
       <a class="brand" href="/">{site.siteName}</a>
       <p>© {new Date().getFullYear()} {site.companyName}</p>
-      <a href={site.routePrefix}>Explore the journal <span aria-hidden="true">↗</span></a>
+      <a href={site.routePrefix}>{sectionText('Explore the journal')} <span aria-hidden="true">↗</span></a>
     </footer>
   </body>
 </html>
