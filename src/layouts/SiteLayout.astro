@@ -39,7 +39,6 @@ const socialImage = availableImage(image) || availableImage(site.logoPath);
         <nav aria-label="Main navigation">
           <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Home</a>
           <a href={site.routePrefix} aria-current={Astro.url.pathname.startsWith(site.routePrefix) ? 'page' : undefined}>{site.sectionLabel}</a>
-          <a class="feed-link" href="/rss.xml">RSS <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </header>
