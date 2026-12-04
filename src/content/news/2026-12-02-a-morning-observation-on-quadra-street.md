@@ -4,7 +4,7 @@ date: "2026-12-02"
 slug: "2026-12-02-a-morning-observation-on-quadra-street"
 image: "/images/news/2026-12-02-a-morning-observation-on-quadra-street.png"
 tags: ["safety-security", "Quadra Street", "homelessness", "field observation"]
-draft: false
+draft: true
 ---
 
 ## Street conditions at 8:30 a.m.
