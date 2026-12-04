@@ -6,7 +6,11 @@ test('configuration rejects credentialed origins, path prefixes, unsafe logos an
   for (const siteUrl of ['https://user:pass@example.com', 'http://example.com', 'https://example.com/blog', 'https://example.com/?key=secret']) {
     assert.throws(() => validateSite({ ...site, siteUrl }));
   }
-  assert.throws(() => validateSite({ ...site, routePrefix: '/other/' }));
+  assert.equal(validateSite({ ...site, routePrefix: '/blog/', sectionLabel: 'News' }).routePrefix, '/blog/');
+  for (const routePrefix of ['/images/', '/oauth/', '/404/', '//blog/', '/two/levels/', '/Blog/', '/blog?x/', '/blog'])
+    assert.throws(() => validateSite({ ...site, routePrefix }));
+  for (const sectionLabel of ['', '  ', 'Bad\nlabel', '<b>News</b>', null])
+    assert.throws(() => validateSite({ ...site, sectionLabel }));
   assert.throws(() => validateSite({ ...site, logoPath: '//evil.example/logo.svg' }));
   assert.throws(() => validateSite({ ...site, colors: { ...site.colors, accent: 'red;display:none' } }));
   assert.throws(() => validateSite({ ...site, companyName: 'Your Company' }, { production: true }));

@@ -3,6 +3,7 @@
   "companyName": "Smart Sail Boat",
   "companyCode": "SSB",
   "siteUrl": "https://smartsailboat.com",
+  "sectionLabel": "Stories",
   "routePrefix": "/stories/",
   "description": "A journal of sailing, vessel projects, cleanup and refits, onboard technology, and lessons learned on the water.",
   "language": "en",

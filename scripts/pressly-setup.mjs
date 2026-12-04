@@ -1,10 +1,6 @@
 #!/usr/bin/env node
 // Local configuration report only. This command never contacts Pressly or a provider.
 import { site } from '../src/lib/site.mjs';
-const expectedRoute = site.companyCode === 'SSB' ? '/stories/' : '/news/';
-if (site.routePrefix !== expectedRoute) {
-  throw new Error(`The installed Pressly CLI uses ${expectedRoute} for ${site.companyCode}. Align routePrefix or implement and deploy an explicit route-contract change first.`);
-}
 const placeholders = Object.entries(site).filter(([key, value]) =>
   ['companyName', 'companyCode', 'siteUrl', 'githubOwner', 'githubRepo', 'slackChannel'].includes(key)
   && (!value || /example|replace|your[-_ ]|change[-_ ]?me/i.test(value))
@@ -13,6 +9,8 @@ console.log(JSON.stringify({
   source: 'site.config.json',
   purpose: 'Operator setup proposal; no live resources have been created or verified.',
   placeholders,
+  registration: {company: site.companyCode, name: site.companyName, hostname: new URL(site.siteUrl).hostname,
+    section_label: site.sectionLabel, route_prefix: site.routePrefix},
   channelRegistry: {
     Company: site.companyName,
     'Channel Name': site.slackChannel,
@@ -43,18 +41,12 @@ console.log(JSON.stringify({
     markdownDirectory: 'src/content/news/',
     coverDirectory: 'public/images/news/',
     articleUrl: `${site.siteUrl}${site.routePrefix}{permanent-slug}/`,
-    releaseAuthority: 'Pressly Master Release Log / Release Registry',
+    releaseAuthority: 'Registered newsroom article store (legacy desks use the Release Registry)',
     mediaAuthority: 'Pressly central media database',
   },
   manualChecks: [
-    'Confirm repository ownership, branch and n8n write access.',
-    'Deploy and verify the intended public HTTPS origin.',
-    'Register the exact Slack channel in the Channel Registry; configure its bot access separately.',
-    'Install a reviewed company-protocols/<Company Code>.md and canonical link mapping.',
-    'Configure Settings and durable media upload credentials outside this repository.',
-    'Verify the n8n sync destination and automatic hosting deployment after content commits.',
-    'Enable the article registry only when ready; publish one explicitly approved production article.',
-    'If video delivery is required, configure the media company, exact channel/user grants, provider accounts and company-bound publisher credentials through its operator workflow.',
-    'Enable media newsroom delivery only after the public renderer and article pipeline are verified.',
+    'Confirm the registered company, archive path and publishing repository.',
+    'Check the GitHub branch and Dokploy application bound to the public hostname.',
+    'Verify the archive navigation label and a published article on the public HTTPS origin.',
   ],
 }, null, 2));

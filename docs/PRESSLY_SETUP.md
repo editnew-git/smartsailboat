@@ -5,13 +5,28 @@ not create provider resources or register a company with Pressly. Complete each
 step against the intended account and keep the resulting immutable resource IDs
 in your private operations records.
 
+## Registered Pressly desks
+
+Use `company register` in the Pressly control channel. Include the company code,
+name, slug, hostname and owner. Optional `section_label` and `route_prefix`
+default to Stories and /news/. The worker verifies the repository, deploy target
+and archive before announcing readiness. The sections below also describe the
+older spreadsheet-backed workflow.
+
+For a rename, verify the current GitHub repository ID, branch, Dokploy app and
+hostname with the host operator's `admin.mjs site-binding` command. Start the
+review from that branch tip. Change only `sectionLabel` in `site.config.json`.
+After merge, record the commit and Dokploy result, then check the archive's
+navigation text and an existing article link. To undo a rename, revert its
+commit on the current branch so later article commits are preserved.
+
 ## 1. Configure the local copy
 
 Edit `site.config.json`. Set the public HTTPS origin without a path or trailing
 slash, company name/code, exact Slack channel name, GitHub owner/repository and
 visual identity. Company names must match exactly across Pressly's registries.
-Use `/stories/` for `SSB`, `/news/` for other company codes, matching the current
-Pressly CLI. Changing that contract requires coordinated CLI/site changes.
+Set the archive path at registration. To rename the section later, edit only
+`sectionLabel` in the company deploy repository and review the change.
 
 The site accepts the shared `news` collection in `src/content/news/`. Published
 Markdown uses `title`, `date`, permanent `slug`, `image`, `excerpt`, `tags` and

@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import StoryCard from '../../components/StoryCard.astro';
 import { publishedStories, displayDate } from '../../lib/stories';
-import { availableImage, site, absoluteUrl, storyPath } from '../../lib/site.mjs';
+import { availableImage, site, sectionText, absoluteUrl, storyPath } from '../../lib/site.mjs';
 export async function getStaticPaths() {
   return (await publishedStories()).map(story => ({ params: { section: site.routePrefix.slice(1, -1), slug: story.data.slug }, props: { story } }));
 }
@@ -23,7 +23,7 @@ const structured = {
 <SiteLayout title={title} description={excerpt || site.description} image={cover} article date={date}>
   <article class="story-page">
     <header class="article-header shell">
-      <a class="back-link" href={site.routePrefix}>← All stories</a>
+      <a class="back-link" href={site.routePrefix}>← {sectionText('All stories')}</a>
       <div class="metadata"><time datetime={date}>{displayDate(date)}</time>{location && <span>{location}</span>}</div>
       <h1>{title}</h1>
       {(subheadline || excerpt) && <p class="article-deck">{subheadline || excerpt}</p>}
@@ -32,6 +32,6 @@ const structured = {
     {cover && <div class="article-cover shell"><img src={cover} alt="" width="1440" height="960" fetchpriority="high" /></div>}
     <div class="prose"><Content /></div>
   </article>
-  {related.length > 0 && <section class="shell related"><div class="section-heading"><h2>Keep exploring</h2><a href={site.routePrefix}>All stories ↗</a></div><div class="story-grid">{related.map(item => <StoryCard story={item} />)}</div></section>}
+  {related.length > 0 && <section class="shell related"><div class="section-heading"><h2>Keep exploring</h2><a href={site.routePrefix}>{sectionText('All stories')} ↗</a></div><div class="story-grid">{related.map(item => <StoryCard story={item} />)}</div></section>}
   <script type="application/ld+json" set:html={JSON.stringify(structured).replaceAll('<', '\\u003c')} />
 </SiteLayout>

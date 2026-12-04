@@ -7,16 +7,16 @@ export function getStaticPaths() { return [{ params: { section: site.routePrefix
 const stories = await publishedStories();
 const tags = [...new Set(stories.flatMap(story => story.data.tags))].sort();
 ---
-<SiteLayout title="Stories" description="Explore the journal. Browse stories by topic or search for something specific.">
+<SiteLayout title={site.sectionLabel} description={`Browse ${site.sectionLabel} by topic or search the archive.`}>
   <div class="shell archive">
-    <header class="page-header"><p class="eyebrow">The archive</p><h1>Stories<span class="hero-dot" aria-hidden="true">.</span></h1><p>Ideas, updates, and discoveries along the way.</p></header>
+    <header class="page-header"><p class="eyebrow">The archive</p><h1>{site.sectionLabel}<span class="hero-dot" aria-hidden="true">.</span></h1><p>Ideas, updates, and discoveries along the way.</p></header>
     {stories.length > 0 && <form class="filters" role="search" data-filters hidden>
-      <div><label for="story-search">Search stories</label><input id="story-search" type="search" placeholder="A topic, a project, a story…" autocomplete="off" /></div>
+      <div><label for="story-search">Search articles</label><input id="story-search" type="search" placeholder="A topic, a project, a story…" autocomplete="off" /></div>
       <div><label for="topic-filter">Topic</label><select id="topic-filter"><option value="">All topics</option>{tags.map(tag => <option value={tag}>{tag.replaceAll('-', ' ')}</option>)}</select></div>
-      <p class="result-count" aria-live="polite" data-result-count>{stories.length} {stories.length === 1 ? 'story' : 'stories'}</p>
+      <p class="result-count" aria-live="polite" data-result-count>{stories.length} {stories.length === 1 ? 'article' : 'articles'}</p>
     </form>}
     <div class="story-grid">{stories.map(story => <StoryCard story={story} />)}</div>
-    <div class="empty-state" data-empty hidden={stories.length > 0}><h2>{stories.length ? 'No matching stories.' : 'The journal is just beginning.'}</h2><p>{stories.length ? 'Try another search or choose a different topic.' : 'New stories will appear here as they are published.'}</p></div>
+    <div class="empty-state" data-empty hidden={stories.length > 0}><h2>{stories.length ? 'No matching articles.' : 'The journal is just beginning.'}</h2><p>{stories.length ? 'Try another search or choose a different topic.' : 'New articles will appear here as they are published.'}</p></div>
   </div>
 </SiteLayout>
 <script>
@@ -38,7 +38,7 @@ const tags = [...new Set(stories.flatMap(story => story.data.tags))].sort();
         card.hidden = !matches;
         if (matches) visible++;
       }
-      count.textContent = `${visible} ${visible === 1 ? 'story' : 'stories'}`;
+      count.textContent = `${visible} ${visible === 1 ? 'article' : 'articles'}`;
       empty.hidden = visible > 0;
     };
     input.addEventListener('input', filter);
