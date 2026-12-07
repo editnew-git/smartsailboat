@@ -650,6 +650,118 @@ nav a:hover,nav a[aria-current] {
     padding-block: 70px;
   }
 }
+.about-page {
+  padding-bottom: 90px;
+}
+.about-hero {
+  padding-block: 82px 76px;
+  border-bottom: 1px solid var(--line);
+}
+.about-hero h1 {
+  max-width: 1050px;
+  margin: 24px 0 30px;
+  font-family: Manrope,sans-serif;
+  font-size: clamp(3rem,7vw,6.4rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.065em;
+}
+.about-intro {
+  max-width: 720px;
+  margin: 0 0 32px;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1.75;
+}
+.about-sections {
+  counter-reset: about-section;
+}
+.about-section {
+  display: grid;
+  grid-template-columns: minmax(90px,1fr) minmax(0,3fr);
+  gap: 40px;
+  padding-block: 58px;
+  border-bottom: 1px solid var(--line);
+}
+.about-section > div {
+  max-width: 760px;
+}
+.about-number {
+  margin: 5px 0 0;
+  color: var(--accent);
+  font-family: Manrope,sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.about-section h2,.about-cta h2 {
+  margin: 14px 0 20px;
+  font-family: Manrope,sans-serif;
+  font-size: clamp(2rem,4vw,3.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -.05em;
+}
+.about-section div > p:last-child,.about-cta div > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.about-cta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  margin-top: 70px;
+  padding: 48px;
+  background: var(--ink);
+  color: white;
+  border-radius: 3px;
+}
+.about-cta > div {
+  max-width: 700px;
+}
+.about-cta .eyebrow,.about-cta div > p:last-child {
+  color: rgba(255,255,255,.72);
+}
+.about-cta .button {
+  color: var(--ink);
+  background: white;
+  border-color: white;
+}
+.about-cta .button:hover {
+  color: white;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+@media(max-width:700px) {
+  .about-page {
+    padding-bottom: 55px;
+  }
+  .about-hero {
+    padding-block: 55px 50px;
+  }
+  .about-hero h1 {
+    font-size: 3rem;
+  }
+  .about-intro {
+    font-size: 1.05rem;
+  }
+  .about-section {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-block: 42px;
+  }
+  .about-section h2 {
+    font-size: 2.15rem;
+  }
+  .about-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 48px;
+    padding: 32px 24px;
+  }
+}
 @media(prefers-reduced-motion:no-preference) {
   .button,.text-link,.card-body h2 a {
     transition: background-color .15s,color .15s,border-color .15s;
