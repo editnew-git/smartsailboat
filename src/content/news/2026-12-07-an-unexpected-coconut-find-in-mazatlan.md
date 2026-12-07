@@ -2,7 +2,7 @@
 title: "An Unexpected Coconut Find in Mazatlán"
 date: "2026-12-07"
 slug: "2026-12-07-an-unexpected-coconut-find-in-mazatlan"
-image: "/images/news/placeholder.jpg"
+image: "/images/news/2026-12-07-an-unexpected-coconut-find-in-mazatlan.png"
 tags: ["vessel-story"]
 draft: false
 ---
