@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-config.mjs && astro build",
+    "build": "node scripts/check-config.mjs && astro build && node pressly-hosting/search.mjs",
     "preview": "astro preview",
     "test": "node --test tests/*.test.mjs",
     "check:setup": "node scripts/check-config.mjs --production",
@@ -19,6 +19,8 @@
     "@astrojs/markdown-remark": "7.2.0",
     "astro": "6.4.8",
     "rehype-raw": "7.0.0",
-    "rehype-sanitize": "6.0.0"
+    "rehype-sanitize": "6.0.0",
+    "parse5": "7.3.0",
+    "js-yaml": "4.2.0"
   }
 }
