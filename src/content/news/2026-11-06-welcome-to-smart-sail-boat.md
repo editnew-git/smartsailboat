@@ -1,25 +1,23 @@
 ---
-title: "Herler mer Merm"
+title: "Welcome to Smart Sail Boat: Sailing, Refits and Life Aboard"
 subheadline: "A journal of vessel projects, onboard technology, and lessons learned on the water."
 date: "2026-11-06"
 slug: "2026-11-06-welcome-to-smart-sail-boat"
 image: "/images/news/2026-11-06-welcome-to-smart-sail-boat.webp"
-excerpt: "Introducing a journal for sailing stories, vessel cleanup and refits, practical onboard technology, and lessons from the work along the way."
+excerpt: "Smart Sail Boat is a sailing and refit journal covering life aboard, boat cleanup and maintenance, practical onboard technology, and lessons from work in progress."
 tags: ["project-update"]
 draft: false
 ---
 
+[Smart Sail Boat](https://smartsailboat.com) is a sailing and refit journal about
+sailing, life aboard, and the practical work of looking after a boat. It will
+cover cleanup and refits, maintenance, and onboard technology. New readers and
+project supporters can follow what each project is trying to achieve, what has
+been tried, and what still needs attention.
+
 Hi Jeff
 
 hello Sabrina
-
-[Smart Sail Boat](https://smartsailboat.com) is a place to follow the practical work,
-questions, and lessons that come with a vessel project.
-
-This journal will bring together selected stories about sailing, cleanup and
-refits, maintenance, and onboard technology. The aim is to explain the work clearly:
-what a project is trying to achieve, what has been tried, and what still needs
-attention.
 
 ## A small moment from today
 
