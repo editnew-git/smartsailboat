@@ -11,7 +11,11 @@ An inspection inside an enclosed boat compartment exposed deteriorated wood wher
 
 The proposed work is to remove the obsolete lines, clean the compartment and cut out only the damaged portion of wood. The resulting opening may be retained as a covered access point, making future inspection and cleaning easier. None of that work was shown as completed.
 
-The onboard drinking-water filtration system was also checked. Its lack of power was traced to an unplugged connection, while a reported filter blockage remains unresolved. The next step is to contact the manufacturer about a replacement filter and continue troubleshooting before relying on the system offshore.
+## Why the drinking water system lost power
+
+An unplugged connection cut power to the sailboat’s drinking water system. The reported filter blockage was a separate issue and was not shown to be fixed.
+
+The next step is to call the manufacturer about a replacement filter. For boat owners checking their drinking water before an offshore trip, finding the cause of the power loss doesn’t confirm that the filter works. The system still needs troubleshooting before it can be relied on offshore.
 
 [Pressly video](https://www.youtube.com/watch?v=I9hEyLMNKy8)
 
