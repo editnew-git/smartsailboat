@@ -9,9 +9,18 @@ draft: false
 
 This onboard lesson covered the essential sequence for starting and monitoring the boat’s engine. The demonstrator switched on the fuel control and batteries, confirmed electrical power, and successfully started the engine.
 
-The walkthrough also addressed gentle shifting between neutral, forward, and reverse. The control must return fully to idle before changing direction. After startup, the operator was instructed to confirm cooling water at the stern, verify that oil pressure rises, and monitor the temperature gauge without exceeding the stated limit of 80.
+The walkthrough also addressed gentle shifting between neutral, forward, and reverse. The control must return fully to idle before changing direction.
 
-The central safety lesson was straightforward: shut the engine down if cooling water is absent, oil pressure is inadequate, temperature rises too far, or an unusual sound develops. The engine is stopped with the fuel-stop control, not by pressing the start button again. With those checks completed, the crew planned to proceed to the bow and raise the anchor.
+## Sailboat engine startup safety checklist
+
+Right after starting a sailboat engine, check for cooling water at the stern, watch the oil pressure and temperature gauges, and listen for unusual sounds.
+
+- **Cooling water:** Confirm that cooling water is flowing at the stern.
+- **Oil pressure:** Verify that oil pressure rises after startup.
+- **Temperature:** Monitor the temperature gauge and use the operating limit specified in the manual for the engine on board.
+- **Unusual sounds:** Listen for any unusual sounds as the engine runs.
+
+Shut the engine down if cooling water is absent, oil pressure is inadequate, the engine overheats, or an unusual sound develops. On the boat in this lesson, use the fuel-stop control, not the start button, to stop the engine. With those checks completed, the crew planned to proceed to the bow and raise the anchor.
 
 [Pressly video](https://www.youtube.com/watch?v=qBqJV2FFmh4)
 
