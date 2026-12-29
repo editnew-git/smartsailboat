@@ -9,7 +9,7 @@ tags: ["project-update"]
 draft: false
 ---
 
-# Hello from Smart Sail Boat
+## Hello from Smart Sail Boat
 
 Welcome to [Smart Sail Boat](https://smartsailboat.com).
 
