@@ -1,9 +1,9 @@
 ---
 import { site, sectionText, absoluteUrl, availableImage } from '../lib/site.mjs';
 import '../styles/site.css';
-interface Props { title?: string; description?: string; image?: string; article?: boolean; date?: string; noindex?: boolean; }
+interface Props { title?: string; exactTitle?: boolean; description?: string; image?: string; article?: boolean; date?: string; noindex?: boolean; }
 const { title, description = site.description, image, article = false, date, noindex = false } = Astro.props;
-const pageTitle = title ? `${title} | ${site.siteName}` : site.siteName;
+const pageTitle = title && Astro.props.exactTitle ? title : title ? `${title} | ${site.siteName}` : site.siteName;
 const canonical = absoluteUrl(Astro.url.pathname);
 const socialImage = availableImage(image) || availableImage(site.logoPath);
 ---

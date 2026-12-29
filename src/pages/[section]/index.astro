@@ -6,10 +6,12 @@ import { site } from '../../lib/site.mjs';
 export function getStaticPaths() { return [{ params: { section: site.routePrefix.slice(1, -1) } }]; }
 const stories = await publishedStories();
 const tags = [...new Set(stories.flatMap(story => story.data.tags))].sort();
+const title = 'Sailboat Repairs, Onboard Technology and Sailing Stories';
+const description = 'Search the Smart Sail Boat archive for firsthand accounts of sailboat repairs and offshore sailing, or browse by topic for updates on onboard technology.';
 ---
-<SiteLayout title={site.sectionLabel} description={`Browse ${site.sectionLabel} by topic or search the archive.`}>
+<SiteLayout title={title} exactTitle description={description}>
   <div class="shell archive">
-    <header class="page-header"><p class="eyebrow">The archive</p><h1>{site.sectionLabel}<span class="hero-dot" aria-hidden="true">.</span></h1><p>Ideas, updates, and discoveries along the way.</p></header>
+    <header class="page-header"><p class="eyebrow">The archive</p><h1>{title}</h1><p>{description}</p></header>
     {stories.length > 0 && <form class="filters" role="search" data-filters hidden>
       <div><label for="story-search">Search articles</label><input id="story-search" type="search" placeholder="A topic, a project, a story…" autocomplete="off" /></div>
       <div><label for="topic-filter">Topic</label><select id="topic-filter"><option value="">All topics</option>{tags.map(tag => <option value={tag}>{tag.replaceAll('-', ' ')}</option>)}</select></div>
@@ -19,6 +21,9 @@ const tags = [...new Set(stories.flatMap(story => story.data.tags))].sort();
     <div class="empty-state" data-empty hidden={stories.length > 0}><h2>{stories.length ? 'No matching articles.' : 'The journal is just beginning.'}</h2><p>{stories.length ? 'Try another search or choose a different topic.' : 'New articles will appear here as they are published.'}</p></div>
   </div>
 </SiteLayout>
+<style>
+  .archive .page-header h1 { font-size: clamp(2rem, 5.5vw, 5rem); text-wrap: balance; }
+</style>
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-filters]');
   const input = document.querySelector<HTMLInputElement>('#story-search');
