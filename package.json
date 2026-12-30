@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-config.mjs && astro build && node pressly-hosting/search.mjs",
+    "build": "node scripts/check-config.mjs && astro build && node pressly-hosting/search.mjs && node pressly-hosting/traffic.mjs",
     "preview": "astro preview",
     "test": "node --test tests/*.test.mjs",
     "check:setup": "node scripts/check-config.mjs --production",
